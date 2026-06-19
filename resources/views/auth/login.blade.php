@@ -39,10 +39,20 @@
           </div>
         </div>
         <div class="input-group mb-3">
-          <input type="password" name="password" class="form-control" placeholder="Password" required>
+          <input type="password" id="password" name="password" class="form-control" placeholder="Password" required>
           <div class="input-group-append">
             <div class="input-group-text">
               <span class="fas fa-lock"></span>
+            </div>
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-12">
+            <div class="icheck-primary d-inline">
+              <input type="checkbox" id="showPassword">
+              <label for="showPassword" style="font-weight: normal; font-size: 0.9rem;">
+                Tampilkan Password
+              </label>
             </div>
           </div>
         </div>
@@ -62,6 +72,14 @@
           <!-- /.col -->
         </div>
       </form>
+
+      <div class="social-auth-links text-center mb-3">
+        <p>- ATAU -</p>
+        <a href="{{ url('/auth/google') }}" class="btn btn-block btn-danger">
+          <i class="fab fa-google mr-2"></i> Masuk menggunakan Google
+        </a>
+      </div>
+
     </div>
     <!-- /.login-card-body -->
   </div>
@@ -74,5 +92,17 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
 <!-- AdminLTE App -->
 <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+<script>
+  $(document).ready(function() {
+    $('#showPassword').on('change', function() {
+      var passwordField = $('#password');
+      if ($(this).is(':checked')) {
+        passwordField.attr('type', 'text');
+      } else {
+        passwordField.attr('type', 'password');
+      }
+    });
+  });
+</script>
 </body>
 </html>

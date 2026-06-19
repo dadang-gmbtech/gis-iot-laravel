@@ -71,9 +71,9 @@
           @if(auth()->user()->role === 'admin')
           <li class="nav-header">ADMIN MENU</li>
           <li class="nav-item">
-            <a href="#" class="nav-link">
+            <a href="{{ route('devices.index') }}" class="nav-link {{ request()->routeIs('devices.*') ? 'active' : '' }}">
               <i class="nav-icon fas fa-server"></i>
-              <p>Kelola Perangkat <span class="badge badge-info right">Soon</span></p>
+              <p>Kelola Perangkat</p>
             </a>
           </li>
           @endif
